@@ -5,6 +5,35 @@
 
 ---
 
+## 0. Dizionario dei Simboli (Come si leggono in italiano)
+
+Prima di fare calcoli, ecco la traduzione in italiano di ogni simbolo che vedi nei PDF:
+
+| Simbolo | Come si legge | Cosa significa in pratica |
+| :---: | :--- | :--- |
+| $\in$ | "appartiene a" | L'elemento sta dentro quell'insieme (es. $3 \in \mathbb{N}$ = "3 è un numero naturale") |
+| $\notin$ | "non appartiene a" | L'elemento NON sta dentro quell'insieme (es. $-3 \notin \mathbb{N}$) |
+| $\mid$ | "tale che" | Introduce una regola/condizione dentro le graffe $\{ \dots \}$ |
+| $\neq$ | "diverso da" | Non è uguale (es. $n \neq 0$ = "$n$ non può essere 0") |
+| $\leqslant$ / $\geqslant$ | "minore o uguale" / "maggiore o uguale" | Include anche il numero di confine (es. $-3 \leqslant n$ include il $-3$) |
+| $\emptyset$ | "insieme vuoto" | Un contenitore con dentro **zero** elementi |
+| $\forall$ | "per ogni" | Vale per **tutti** gli elementi, nessuna eccezione |
+| $\exists$ | "esiste" | Ne basta **almeno uno** |
+| $\Rightarrow$ | "implica" / "allora" | "Se è vero ciò che sta a sinistra, allora è vero ciò che sta a destra" |
+| $\iff$ | "se e solo se" | Vale in entrambe le direzioni (equivalenza) |
+| $\sum$ | "sommatoria" | Somma tutti i termini uno dopo l'altro |
+| $\Delta$ | "delta" | Numero che si calcola nelle eq. di 2° grado: $\Delta = b^2 - 4ac$ |
+| $\lambda, \mu, \alpha$ | "lambda, mi, alfa" | Lettere greche usate come **parametri** (numeri fissati ma generici) |
+
+### I 5 Insiemi di Numeri
+* $\mathbb{N}$ = **Naturali**: $\{0, 1, 2, 3, \dots\}$ *(solo positivi e zero, niente virgole, niente negativi)*
+* $\mathbb{Z}$ = **Interi**: $\{\dots, -2, -1, 0, 1, 2, \dots\}$ *(interi sia positivi che negativi)*
+* $\mathbb{Q}$ = **Razionali**: tutte le frazioni (es. $\frac{1}{2}, -\frac{3}{4}, 5$)
+* $\mathbb{R}$ = **Reali**: tutti i numeri sulla retta (anche $\sqrt{2}, \pi$)
+* $\mathbb{C}$ = **Complessi**: numeri con l'unità immaginaria $i$ (dove $i^2 = -1$), tipo $2 + 3i$
+
+---
+
 ## 1. Insiemi e Numeri
 * **Per caratteristica vs elencazione**: leggi con calma gli estremi (`<` esclude, `⩽` include) e le condizioni extra (es. `n ≠ 0`).
   * *Esempio*: $\{n \in \mathbb{Z} \mid -3 \leqslant n < 2, n \neq 0\} = \{-3, -2, -1, 1\}$.
