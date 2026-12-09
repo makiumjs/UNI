@@ -1,175 +1,277 @@
-# Quadernone da Biblioteca — Lezioni 1 e 2 (Da Zero a Livello 10/10)
+# Quadernone da Biblioteca — Lezioni 1 e 2 (Partendo da Zero)
 
-> **Come usare questo documento**:
-> 1. Tieni davanti **solo questo file**, un **quaderno a quadretti** e una **penna**.
-> 2. Leggi la spiegazione di un blocco alla volta, poi fai subito gli esercizi corrispondenti **senza guardare le soluzioni** in fondo.
-> 3. Se ti blocchi, rileggi l'esempio svolto del blocco; solo alla fine controlla le **Soluzioni Passo-Passo** in Parte 4.
-
----
-
-## Parte 0 — Lezione 1: Le 4 Regole d'Oro dell'Esame
-
-La Lezione 1 non contiene matematica, ma spiega come si prende il voto:
-1. **Struttura scritta**: domande chiuse (`0` o `1` punto) + domande aperte ed esercizi (`0–3` punti ciascuno). Orale integrativo facoltativo.
-2. **Domande aperte di teoria**: **vietato copiare le frasi delle dispense**. Il docente valuta solo la **rielaborazione personale** (devi saperlo spiegare con parole tue corrette).
-3. **Esercizi**: non basta il risultato finale; devi scrivere i **passaggi numerici principali** e citare i **risultati teorici** usati (es. *"Per il Teorema di Ruffini..."*).
-4. **Ammissione**: devi aver scaricato **tutto** il materiale dalla piattaforma (già fatto!).
+> **Come usare questo documento in biblioteca**:
+> * Tieni davanti questo file, un **quaderno a quadretti** e una **penna**.
+> * **Non leggere tutto di fila**: leggi **un blocco**, poi vai in Parte 3 e prova gli esercizi di quel livello sul quaderno.
+> * Se un concetto non ti è chiaro, rileggi l'**esempio svolto passo-passo** del blocco: non c'è nulla di dato per scontato.
 
 ---
 
-## Parte 1 — Dizionario dei Simboli (Traduzione in Italiano)
+## Parte 0 — Lezione 1: Come funziona l'esame (in parole semplici)
 
-Non dare nulla per scontato: ogni simbolo è solo un'abbreviazione di una frase italiana.
+La **Lezione 1** non ha calcoli matematici: serve solo a dirti come il professore valuta l'esame il **9 febbraio**.
 
-| Simbolo | Si legge | Significato pratico |
-| :---: | :--- | :--- |
-| $\in$ / $\notin$ | appartiene / non appartiene | "sta dentro" / "non sta dentro" |
-| $\subseteq$ | è sottoinsieme di | "è contenuto dentro" |
-| $\cap$ / $\cup$ | intersezione / unione | elementi **in comune** ("e") / **tutti insieme** ("o") |
-| $\setminus$ | meno (differenza) | togli gli elementi del secondo insieme |
-| $\mid$ | tale che | introduce la regola dentro `{ ... }` |
-| $\emptyset$ | insieme vuoto | scatola vuota (0 elementi) |
-| $\#\mathcal{I}$ | cardinalità di $\mathcal{I}$ | quanti elementi ci sono dentro $\mathcal{I}$ |
-| $\forall$ | per ogni | vale per **tutti**, nessuna eccezione |
-| $\exists$ / $\nexists$ | esiste / non esiste | ne basta **almeno uno** / non ce n'è nemmeno uno |
-| $\Rightarrow$ | implica | "se è vero a sinistra, **allora** è vero a destra" |
-| $\iff$ | se e solo se | vale in entrambe le direzioni (equivalenza) |
-| $\sum_{i=m}^{n}$ | sommatoria | somma tutti i termini sostituendo $i$ da $m$ a $n$ |
-| $\prod_{i=m}^{n}$ | produttoria | moltiplica tutti i termini sostituendo $i$ da $m$ a $n$ |
-| $\deg(p)$ | grado di $p$ | esponente massimo del polinomio $p$ |
-| $\bar{z}$ | z coniugato | cambia segno alla parte con la $i$ (es. $\overline{2+3i} = 2-3i$) |
-| $\lambda, \mu, \alpha$ | lambda, mi, alfa | lettere greche usate come **parametri** (numeri fissati) |
-
-### Le 5 Scatole Numeriche
-* $\mathbb{N} = \{0, 1, 2, 3, \dots\}$ *(Naturali: include lo $0$, niente negativi, niente virgole)*
-* $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$ *(Interi: positivi, $0$ e negativi, niente virgole)*
-* $\mathbb{Q} = \{\frac{n}{m} \mid n \in \mathbb{Z}, m \in \mathbb{N}\setminus\{0\}\}$ *(Razionali: tutte le frazioni)*
-* $\mathbb{R}$ *(Reali: tutti i numeri sulla retta, anche $\sqrt{2}, \pi, e$)*
-* $\mathbb{C} = \{a + bi \mid a, b \in \mathbb{R}\}$ *(Complessi: dove $i^2 = -1$)*
-
-Vale la catena: $\mathbb{N} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R} \subseteq \mathbb{C}$.
+1. **Com'è fatto lo scritto**: ci sono domande a risposta multipla (1 punto se giusta, 0 se sbagliata) e domande aperte / esercizi (da 0 a 3 punti ciascuno). Il voto massimo è 30/30.
+2. **La regola sulle domande aperte di teoria**: il prof **boccia le risposte copiate a memoria** dalle dispense. Vuole capire se hai capito davvero: devi spiegare il concetto **con parole tue**.
+3. **La regola sugli esercizi**: scrivere solo il risultato finale (es. `x = 3`) **non basta**. Devi scrivere sul foglio i **passaggi intermedi** e dire quale **regola** hai usato (es. *"Uso Ruffini perché..."*).
+4. **Ammissione**: bisognava scaricare tutto il materiale dalla piattaforma (e tu l'hai già fatto!).
 
 ---
 
-## Parte 2 — Lezione 2 Spiegata Semplice (7 Blocchi)
+## Parte 1 — Dizionario dei Simboli (Niente Panico!)
 
-### Blocco 1: Insiemi, Radice Quadrata, Modulo e Prodotto Cartesiano
-* **Elencazione vs Caratteristica**:
-  * Per elencazione: scrivi gli elementi, es. $\{1, 2, 3\}$.
-  * Per caratteristica: scrivi la regola, es. $\{n \in \mathbb{Z} \mid -2 \leqslant n < 2\} = \{-2, -1, 0, 1\}$.
-  * **Regola d'oro sugli estremi**: `<` / `>` **esclude** il numero; `⩽` / `⩾` **include** il numero!
-* **Finito vs Infinito**:
-  * $\{n \in \mathbb{N} \mid n < 10\}$ è **finito** (in $\mathbb{N}$ ci si ferma a $0$).
-  * $\{n \in \mathbb{Z} \mid n < 10\}$ è **infinito** (in $\mathbb{Z}$ si scende all'infinito: $-1, -2, -3, \dots$).
-* **Intersezione e Unione**:
-  * $A \cap B$: solo ciò che sta **in entrambi**.
-  * $A \cup B$: tutto ciò che sta **in almeno uno** dei due.
-  * Formula utile: $\#A + \#B = \#(A \cup B) + \#(A \cap B)$.
-* **⚠️ Trappola della Radice Quadrata ($\sqrt{a}$)**:
-  * Per $a \geqslant 0$, $\sqrt{a}$ indica la **radice quadrata principale**, cioè l'**unico** numero **non negativo** il cui quadrato è $a$.
-  * Quindi $\sqrt{9} = \mathbf{3}$ (e **MAI** $\pm 3$!).
-  * Invece $\sqrt{a^2} = |a|$ *(modulo o valore assoluto)*: se $a = -5$, $\sqrt{(-5)^2} = \sqrt{25} = 5 = |-5|$.
-* **Prodotto Cartesiano ($A \times B$ e $A^n$)**:
-  * $A \times B = \{(x, y) \mid x \in A, y \in B\}$ è l'insieme di tutte le **coppie ordinate** (l'ordine conta: $(1,2) \neq (2,1)$).
-  * $\{0, 1\}^3$ contiene tutte le $2^3 = 8$ terne di $0$ e $1$.
+In matematica i simboli non servono a complicare la vita: sono solo **abbreviazioni** per scrivere più velocemente frasi italiane normalissime. Ogni volta che vedi un simbolo, **leggilo in italiano ad alta voce**.
 
----
+### 1.1 I 5 Tipi di Numeri (Immagina 5 scatole una dentro l'altra)
 
-### Blocco 2: Logica e Dimostrazioni
-* **Proposizione**: una frase a cui si può rispondere **Vero** o **Falso**.
-  * Le **domande** (*"Piove?"*) o i comandi (*"Apri la porta!"*) **non** sono proposizioni.
-* **Implicazione ($P \Rightarrow Q$)** (*"Se $P$ allora $Q$"*):
-  * $P$ si chiama **ipotesi** (condizione *sufficiente*); $Q$ si chiama **tesi** (condizione *necessaria*).
-  * **Inversa**: $Q \Rightarrow P$ *(scambi ipotesi e tesi — NON è equivalente all'originale!)*.
-  * **Contronominale**: $\text{non } Q \Rightarrow \text{non } P$ *(scambi E neghi entrambe — è **sempre equivalente** a $P \Rightarrow Q$!)*.
-  * *Esempio*: "$x$ pari $\Rightarrow$ $2x$ pari"
-    * Inversa: "$2x$ pari $\Rightarrow$ $x$ pari" *(falsa se $x=3$: $6$ è pari ma $3$ è dispari!)*.
-    * Contronominale: "$2x$ dispari $\Rightarrow$ $x$ dispari" *(vera!)*.
-* **Negazione dei quantificatori**:
-  * $\forall$ diventa $\exists$, e $\exists$ diventa $\forall$.
-  * Poi si nega la condizione finale (`=` $\leftrightarrow$ `≠`, `<` $\leftrightarrow$ `⩾`, `>` $\leftrightarrow$ `⩽`, `∈` $\leftrightarrow$ `∉`, "pari" $\leftrightarrow$ "dispari").
-  * *Esempio*: negazione di *"Esiste $x \in \mathbb{N}$ pari tale che $2x$ è pari"* $\longrightarrow$ *"Per ogni $x \in \mathbb{N}$ pari, $2x$ è dispari"*.
-* **I 3 Tipi di Dimostrazione**:
-  1. **Deduttiva**: catena diretta $P \Rightarrow \dots \Rightarrow Q$.
-  2. **Per assurdo**: si dimostra $\text{non } Q \Rightarrow \text{non } P$ (oppure si suppone $\text{non } Q$ e si arriva a una contraddizione, come nella dimostrazione che $\sqrt{2} \notin \mathbb{Q}$).
-  3. **Per induzione** (quando c'è un intero $n \geqslant n_0$):
-     * *Caso base*: verifichi che la formula vale per $n = n_0$ (es. $n=1$).
-     * *Passo induttivo*: **supponi** che valga per $n$ (*ipotesi induttiva*) e **dimostri** che vale per $n+1$.
+1. **$\mathbb{N}$ (Numeri Naturali)**: sono i numeri per **contare** gli oggetti: $0, 1, 2, 3, 4, \dots$
+   * *Regola*: **niente numeri col meno** (niente debiti) e **niente virgole** (niente metà). Lo $0$ è incluso.
+2. **$\mathbb{Z}$ (Numeri Interi)**: come $\mathbb{N}$, ma aggiungiamo i **numeri negativi** (come i gradi sotto zero del termometro o i piani interrati -1, -2): $\dots, -3, -2, -1, 0, 1, 2, 3, \dots$
+   * *Regola*: ancora **niente virgole**.
+3. **$\mathbb{Q}$ (Numeri Razionali)**: qui entrano le **frazioni** (e quindi i numeri con la virgola finita o periodica), come $\frac{1}{2}$ (mezza torta), $-\frac{3}{4}$, $0{,}5$.
+   * *Attenzione*: anche $5$ è una frazione perché puoi scriverlo $\frac{5}{1}$! Quindi $\mathbb{N}$ sta dentro $\mathbb{Z}$, che sta dentro $\mathbb{Q}$.
+4. **$\mathbb{R}$ (Numeri Reali)**: sono **tutti** i numeri che stanno su una linea continua (inclusi quelli con infinite cifre dopo la virgola che non si ripetono mai, come $\pi = 3{,}14159\dots$ o $\sqrt{2} = 1{,}4142\dots$).
+5. **$\mathbb{C}$ (Numeri Complessi)**: sono i numeri reali più un numero speciale chiamato **$i$** (l'unità immaginaria), costruito apposta per poter fare la radice dei numeri negativi (lo vediamo bene nel Blocco 4!).
+
+### 1.2 I Simboli Principali Tradotti in Italiano
+
+| Simbolo | Come si legge | Esempio concreto | Traduzione in italiano |
+| :---: | :--- | :--- | :--- |
+| $\in$ | **"sta dentro"** | $3 \in \mathbb{N}$ | "3 sta dentro la scatola dei Naturali" (Vero!) |
+| $\notin$ | **"non sta dentro"** | $-2 \notin \mathbb{N}$ | "-2 non sta dentro i Naturali" (Vero!) |
+| $\subseteq$ | **"è contenuto in"** | $\mathbb{N} \subseteq \mathbb{Z}$ | "Tutti i numeri di $\mathbb{N}$ stanno anche in $\mathbb{Z}$" |
+| $\mid$ | **"tale che / con la regola che"** | $\{n \in \mathbb{N} \mid n < 4\}$ | "I numeri di $\mathbb{N}$ **con la regola che** sono minori di 4" |
+| $<$ e $>$ | **"minore" / "maggiore"** | $n < 4$ | "Più piccolo di 4" (**il 4 è escluso!**) |
+| $\leqslant$ e $\geqslant$ | **"minore o uguale" / "maggiore o uguale"** | $n \leqslant 4$ | "Fino a 4" (**la stanghetta sotto vuol dire che il 4 è INCLUSO!**) |
+| $\neq$ | **"diverso da"** | $n \neq 0$ | "Salta lo 0 / lo 0 è escluso" |
+| $\emptyset$ | **"insieme vuoto"** | $A = \emptyset$ | "Una scatola con dentro **zero** cose" |
+| $\forall$ | **"per ogni"** | $\forall x \in \mathbb{R}$ | "**Per tutti** i numeri reali, nessuno escluso" |
+| $\exists$ | **"esiste"** | $\exists x \in \mathbb{Z}$ | "**C'è almeno un** numero intero..." |
+| $\Rightarrow$ | **"implica / allora"** | $P \Rightarrow Q$ | "**Se** è vero $P$, **allora** è vero $Q$" |
+| $\iff$ | **"se e solo se"** | $P \iff Q$ | "Le due frasi vogliono dire la stessa cosa (andata e ritorno)" |
+| $\sum$ | **"somma tutto"** | $\sum_{i=1}^{3} i$ | "Metti $i=1$, poi $2$, poi $3$ e somma: $1 + 2 + 3 = 6$" |
+| $\lambda, \mu, \alpha$ | **lettere greche** | $\alpha = 2$ | Sono solo **nomi di numeri fissati** (come usare $a, b, c$) |
 
 ---
 
-### Blocco 3: Algebra, Sommatorie, Equazioni, Sistemi e Disequazioni
-* **Sommatoria**: $\sum_{i=1}^{4} (2i - 1) = (2\cdot 1 - 1) + (2\cdot 2 - 1) + (2\cdot 3 - 1) + (2\cdot 4 - 1) = 1 + 3 + 5 + 7 = 16$.
-  * Caso limite: se l'indice sotto è maggiore di quello sopra (es. $\sum_{i=5}^{3} a_i$), la somma vale **$0$** (per la produttoria $\prod$ vale **$1$**).
-* **Equazioni con parametri**: un parametro (es. $a, k$) è un numero fissato ma sconosciuto. Quando dividi per un'espressione che contiene il parametro, **devi sempre discutere il caso in cui vale $0$**!
-  * *Esempio*: $(a - 2)x = 5$:
-    * se $a \neq 2 \implies x = \frac{5}{a-2}$;
-    * se $a = 2 \implies 0\cdot x = 5 \implies$ **nessuna soluzione**.
-* **Sistemi di equazioni lineari**:
-  * **3 operazioni lecite** (lasciano le stesse soluzioni): (I) scambiare due equazioni; (II) moltiplicare un'equazione per un numero **non nullo**; (III) sommare a un'equazione un multiplo di un'altra.
-  * Se un'equazione è combinazione delle altre è **dipendente** e puoi cancellarla!
-  * Le variabili che restano libere diventano **parametri** (es. $z = \alpha$).
-* **Disequazioni di 2° grado ($ax^2 + bx + c > 0$ con $a > 0$)**:
-  * Risolvi $ax^2 + bx + c = 0$ con $\Delta = b^2 - 4ac$:
-    * Se $\Delta > 0$ (due radici $x_1 < x_2$): **$>0$** vuole valori **esterni** ($x < x_1$ o $x > x_2$); **$<0$** vuole valori **interni** ($x_1 < x < x_2$).
-    * Se $\Delta = 0$ (una radice $\bar{x}$): $ax^2+bx+c = a(x-\bar{x})^2 \geqslant 0$ sempre (è $>0$ per $x \neq \bar{x}$, mai $<0$).
-    * Se $\Delta < 0$: il polinomio è **sempre positivo** ($>0$ sempre vero $\to \mathbb{R}$; $<0$ mai vero $\to \emptyset$).
+## Parte 2 — Lezione 2 Spiegata Passo-Passo (7 Blocchi)
+
+### Blocco 1: Insiemi, Radici Quadrate e Coppie di Numeri
+
+#### 1. Cos'è un insieme e come si legge
+Un **insieme** è semplicemente una **scatola** che contiene oggetti (di solito numeri), racchiusi tra parentesi graffe `{ ... }`.
+Ci sono due modi per descrivere la scatola:
+* **Per elencazione**: scrivi proprio la lista di tutto quello che c'è dentro. Esempio: $A = \{2, 4, 6\}$.
+* **Per caratteristica**: invece della lista, scrivi una **regola**.
+  * *Esempio svolto*: cosa c'è dentro $\{n \in \mathbb{Z} \mid -2 \leqslant n < 2\}$?
+    1. `n ∈ ℤ` → cerco numeri **interi** (quindi sì ai negativi, no alle virgole).
+    2. `-2 ⩽ n` → c'è la stanghetta sotto, quindi parto da **`-2` incluso**.
+    3. `n < 2` → **non** c'è la stanghetta sotto, quindi mi fermo **prima del `2`** (`2` escluso).
+    4. Risultato: `{-2, -1, 0, 1}`.
+
+#### 2. Insieme Finito vs Insieme Infinito
+* **Finito**: se puoi contare quanti elementi ha (es. $\{0, 1, 2\}$ ha 3 elementi).
+* **Infinito**: se la lista non finisce mai.
+  * *Trucco d'esame*: $\{n \in \mathbb{N} \mid n < 5\}$ è **finito** (`0, 1, 2, 3, 4` — in $\mathbb{N}$ sotto lo `0` non puoi andare!). Invece $\{n \in \mathbb{Z} \mid n < 5\}$ è **infinito** (in $\mathbb{Z}$ puoi scendere all'infinito: `4, 3, 2, 1, 0, -1, -2, -3, ...`).
+
+#### 3. Operazioni tra due scatole ($A$ e $B$)
+Immagina due scatole: $A = \{1, 2, 3\}$ e $B = \{3, 4, 5\}$.
+* **Intersezione ($A \cap B$)**: prendi solo gli elementi **in comune** (presenti in entrambe) $\longrightarrow \{3\}$.
+* **Unione ($A \cup B$)**: butti tutto insieme (senza ripetere due volte il 3!) $\longrightarrow \{1, 2, 3, 4, 5\}$.
+* **Differenza ($A \setminus B$)**: prendi $A$ e ci togli via tutto quello che sta anche in $B$ $\longrightarrow \{1, 2\}$.
+* **Formula del conteggio**: se conti gli elementi di $A$ (3) + quelli di $B$ (3) ottieni 6, ma hai contato due volte il numero in comune (il 3)! Quindi:
+  $$\#(A \cup B) = \#A + \#B - \#(A \cap B) = 3 + 3 - 1 = 5.$$
+
+#### 4. ⚠️ La Trappola della Radice Quadrata ($\sqrt{\phantom{a}}$)
+* Quando trovi scritto **$\sqrt{9}$**, la risposta è **SOLO $+3$** (MAI $\pm 3$!).
+* *Perché?* Perché per convenzione il simbolo $\sqrt{\phantom{a}}$ indica la **radice quadrata principale**, che per definizione è sempre un numero **positivo o zero**.
+* **Attenzione ai numeri negativi al quadrato**: quanto fa $\sqrt{(-5)^2}$?
+  * Prima fai il quadrato dentro: $(-5) \cdot (-5) = +25$.
+  * Poi fai la radice di $25$: $\sqrt{25} = \mathbf{+5}$ (e **non** $-5$!).
+  * In generale, $\sqrt{a^2} = |a|$ (cioè il numero **senza il segno meno**, detto *modulo* o *valore assoluto*).
+
+#### 5. Prodotto Cartesiano ($A \times B$)
+Vuol dire: **crea tutte le possibili coppie ordinate** scegliendo il 1° elemento da $A$ e il 2° elemento da $B$.
+* *Esempio*: $A = \{1, 2\}$ e $B = \{a, b\}$.
+  * $A \times B = \{(1, a),\; (1, b),\; (2, a),\; (2, b)\}$ (in totale $2 \times 2 = 4$ coppie).
+* Se vedi $\{0, 1\}^3$, vuol dire $\{0, 1\} \times \{0, 1\} \times \{0, 1\}$: tutte le possibili combinazioni di 3 cifre fatte di `0` e `1` (come i bit in informatica: da `(0,0,0)` a `(1,1,1)`, in tutto $2 \times 2 \times 2 = 8$ terne).
 
 ---
 
-### Blocco 4: Numeri Complessi ($\mathbb{C}$)
-Dato $z = a + bi$ (con $a, b \in \mathbb{R}$ e $i^2 = -1$):
-* **Addizione/Sottrazione**: $(a+bi) + (c+di) = (a+c) + (b+d)i$.
-* **Moltiplicazione**: moltiplica termine a termine e sostituisci **$i^2 = -1$**:
-  $$(2 + 3i)(1 - 4i) = 2 - 8i + 3i - 12i^2 = 2 - 5i - 12(-1) = 14 - 5i.$$
-* **Coniugato**: $\overline{a + bi} = a - bi$. *(I numeri reali sono gli unici che coincidono col proprio coniugato)*.
-* **Inverso e Divisione**: per togliere la $i$ dal denominatore, moltiplica sopra e sotto per il **coniugato del denominatore**:
-  $$\frac{2 - 4i}{3 - i} = \frac{(2 - 4i)(3 + i)}{(3 - i)(3 + i)} = \frac{6 + 2i - 12i - 4i^2}{9 - i^2} = \frac{10 - 10i}{10} = 1 - i.$$
+### Blocco 2: Logica (Come ragionare sulle frasi)
+
+#### 1. Cos'è una proposizione?
+È una frase di cui puoi dire con certezza se è **VERA** o **FALSA**.
+* *"Roma è in Italia"* → Proposizione (Vera).
+* *"2 + 2 = 5"* → Proposizione (Falsa, ma è comunque una proposizione!).
+* *"Che ore sono?"* oppure *"Chiudi la porta!"* → **NON** sono proposizioni (non puoi rispondere "Vero" o "Falso" a una domanda o a un comando).
+
+#### 2. "Se P allora Q" ($P \Rightarrow Q$): Inversa vs Contronominale
+Prendiamo una frase vera: **"Se sei a Roma ($P$), allora sei in Italia ($Q$)."**
+Da questa frase possiamo costruirne altre due che nei quiz confondono tutti:
+* **IMPLICAZIONE INVERSA** ($Q \Rightarrow P$): **scambi semplicemente le due parti**.
+  * *"Se sei in Italia, allora sei a Roma."* → **Attenzione: è FALSA!** (Puoi essere a Milano!).
+* **CONTRONOMINALE** ($\text{non } Q \Rightarrow \text{non } P$): **scambi le due parti E le neghi entrambe**.
+  * *"Se NON sei in Italia, allora NON sei a Roma."* → **È sempre VERA quanto la frase originale!**
+
+> **Trucco da ricordare**: L'**inversa** cambia il senso (può diventare falsa); la **contronominale** è un modo diverso di dire esattamente la stessa cosa (è sempre equivalente all'originale).
+
+#### 3. Come si nega una frase con "Per ogni" ($\forall$) o "Esiste" ($\exists$)
+Se qualcuno afferma una regola generale, come fai a dimostrare che **ha torto** (negarla)?
+* Se dice: *"Tutti i cani sono neri"* ($\forall$) $\longrightarrow$ per smentirlo ti basta dire: *"**Esiste almeno un** cane che **non** è nero"* ($\exists$).
+* Se dice: *"Esiste un maiale che vola"* ($\exists$) $\longrightarrow$ per smentirlo devi dire: *"**Tutti** i maiali **non** volano"* ($\forall$).
+
+**Regola meccanica in 2 passi**:
+1. Cambia $\forall$ in $\exists$ (e viceversa).
+2. Nega il verbo o il simbolo finale (`=` diventa `≠`, `<` diventa `⩾`, `>` diventa `⩽`, `pari` diventa `dispari`).
+
+#### 4. I 3 Tipi di Dimostrazione
+Quando un teorema dice "Se $P$, allora $Q$":
+1. **Deduttiva**: parti da $P$, fai passaggi logici diretti e arrivi a $Q$ (*"Se $n$ è pari, $n = 2k$, quindi $4n = 8k$, quindi è divisibile per 8"*).
+2. **Per assurdo**: vuoi dimostrare $P \Rightarrow Q$, allora fingi che $Q$ sia **falso** ($\text{non } Q$) e mostri che così facendo crolla qualcosa che sai essere vero ($\text{non } P$, o una contraddizione impossibile).
+3. **Per induzione** (per formule che valgono per tutti i numeri interi $n \geqslant 1$): è come far cadere una fila infinita di tessere del domino:
+   * *Passo 1 (Caso base)*: fai cadere la prima tessera (verifichi a mano che la formula funziona per $n = 1$).
+   * *Passo 2 (Passo induttivo)*: dimostri che **se** cade una tessera qualsiasi $n$, **allora** fa cadere la successiva $n + 1$. Così cadono tutte all'infinito!
 
 ---
 
-### Blocco 5: Polinomi ed Equazioni Polinomiali
-* **Grado**: $\deg(p)$ è l'esponente massimo ($-\infty$ per il polinomio nullo $0$).
-  * Grado del prodotto: $\deg(p \cdot q) = \deg(p) + \deg(q)$.
-  * Grado della somma: $\deg(p + q) \leqslant \max(\deg(p), \deg(q))$.
-* **Divisione tra polinomi**: $p(x) = q(x) \cdot d(x) + r(x)$ con $\deg(r) < \deg(d)$.
-  * Ad ogni passo dividi il termine di grado massimo del dividendo per quello del divisore, moltiplichi per $d(x)$ e **sottrai** (occhio ai segni!).
-* **Teorema del Resto**: il resto della divisione di $p(x)$ per $(x - \alpha)$ è semplicemente **$p(\alpha)$**.
-* **Teorema di Ruffini**: $\alpha$ è uno zero di $p(x)$ (cioè $p(\alpha) = 0$) $\iff p(x)$ è divisibile per $(x - \alpha)$.
-* **Zeri e Molteplicità**:
-  * **Teorema fondamentale dell'algebra**: ogni polinomio di grado $n \geqslant 1$ a coefficienti complessi ha **esattamente $n$ zeri in $\mathbb{C}$**, contati ciascuno con la sua **molteplicità** (il massimo esponente $m$ tale che $(x-\alpha)^m$ divide $p(x)$).
-  * Se $p(x)$ è a coefficienti **reali** e ha una radice complessa $\alpha$, allora ha anche il suo coniugato $\bar{\alpha}$!
-  * **Trucco zeri razionali** (coefficienti interi): se $\frac{b}{c} \in \mathbb{Q}$ è uno zero, allora $b$ divide il termine noto $a_0$ e $c$ divide il coefficiente direttore $a_n$.
+### Blocco 3: Algebra, Sommatorie, Equazioni e Disequazioni
+
+#### 1. La Sommatoria ($\sum$)
+Il simbolo $\sum$ è semplicemente un **ciclo `for` di programmazione** che somma i risultati!
+$$\sum_{i=1}^{4} 2i$$
+Significa: *"Fai girare $i$ da $1$ fino a $4$; ogni volta calcola $2i$ e somma tutto insieme"*:
+* $i = 1 \to 2 \cdot 1 = 2$
+* $i = 2 \to 2 \cdot 2 = 4$
+* $i = 3 \to 2 \cdot 3 = 6$
+* $i = 4 \to 2 \cdot 4 = 8$
+* Totale: $2 + 4 + 6 + 8 = \mathbf{20}$.
+*(La **produttoria $\prod$** è identica, ma invece di sommare **moltiplica** tutti i risultati!).*
+
+#### 2. Equazioni con un Parametro
+Un'equazione normale ha un'incognita ($x$) da trovare, es. $2x = 6 \implies x = \frac{6}{2} = 3$.
+Ma se davanti alla $x$ c'è una lettera fissata chiamata **parametro** (es. $a$ o $k$), non puoi dividere alla cieca! **Ricorda: in matematica è VIETATO dividere per zero!**
+* *Esempio*: risolvi $(a - 2)x = 10$.
+  * Se $a \neq 2$: il numero $(a - 2)$ non è zero, quindi posso dividere $\implies x = \frac{10}{a - 2}$.
+  * Se $a = 2$: al posto di $(a - 2)$ c'è $0$, quindi l'equazione diventa $0 \cdot x = 10$, cioè $0 = 10$, che è **impossibile (nessuna soluzione)**!
+
+#### 3. Sistemi di Equazioni (Trovare valori che vanno bene per TUTTE le righe)
+In un sistema con $\{ \dots \}$, cerchi dei numeri che funzionino contemporaneamente in **tutte** le equazioni.
+* **Equazioni dipendenti (il trucco per risparmiare fatica)**: guarda questo sistema:
+  $$\begin{cases} x + y = 3 \\ 2x - y = 0 \\ 3x = 3 \end{cases}$$
+  Se sommi la 1ª riga e la 2ª riga ottieni $(x + 2x) + (y - y) = 3 + 0 \implies 3x = 3$, che è **esattamente la 3ª riga**! Quindi la 3ª riga non ti dà nessuna informazione nuova: è **dipendente** e la puoi cancellare!
+* **Variabili libere**: se hai più incognite che equazioni (es. 3 incognite $x, y, z$ e solo 2 equazioni utili), una incognita resta "libera" di valere quello che vuoi: la chiami con una lettera greca (es. $z = \alpha$) ed esprimi le altre in funzione di $\alpha$.
+
+#### 4. Disequazioni di 2° Grado ($ax^2 + bx + c > 0$ oppure $< 0$)
+Una disequazione chiede: *"Per quali $x$ questa parabola sta sopra lo zero ($>0$) o sotto lo zero ($<0$)?"*
+Procedura fissa in **3 passi** (con $a > 0$, cioè $x^2$ positivo):
+1. Trasforma in equazione ($= 0$) e calcola $\Delta = b^2 - 4ac$.
+2. Guarda quante soluzioni trovi:
+   * **$\Delta > 0$ (2 soluzioni $x_1 < x_2$)**: la parabola è una U che taglia l'asse in $x_1$ e $x_2$.
+     * Se cerchi **$> 0$**: è positiva **fuori** (a sinistra di $x_1$ e a destra di $x_2$: $x < x_1$ oppure $x > x_2$).
+     * Se cerchi **$< 0$**: è negativa **dentro** (tra $x_1$ e $x_2$: $x_1 < x < x_2$).
+   * **$\Delta = 0$ (1 soluzione $\bar{x}$)**: tocca lo zero solo in $\bar{x}$, altrove è sempre positiva.
+   * **$\Delta < 0$ (nessuna soluzione reale)**: non tocca mai lo zero, sta tutta sopra! Quindi $> 0$ è **sempre vero ($\mathbb{R}$)**, mentre $< 0$ è **impossibile ($\emptyset$)**.
 
 ---
 
-### Blocco 6: Funzioni
-Data $f : \mathcal{I} \to \mathcal{J}$ ($\mathcal{I}$ = dominio, $\mathcal{J}$ = codominio):
-* **Immagine**: $\text{Im}(f) = \{f(x) \mid x \in \mathcal{I}\}$ (i valori davvero raggiunti).
-* **Controimmagine** di $y$: $\text{Preim}_f(y) = \{x \in \mathcal{I} \mid f(x) = y\}$ (gli input che finiscono in $y$).
-* **Surgettiva**: $\text{Im}(f) = \mathcal{J}$ (ogni elemento del codominio è raggiunto almeno una volta).
-* **Iniettiva**: $x_1 \neq x_2 \implies f(x_1) \neq f(x_2)$ (cioè $f(x_1) = f(x_2) \implies x_1 = x_2$: due input diversi non danno mai lo stesso output).
-* **Bigettiva (o Invertibile)**: sia iniettiva che surgettiva (ogni $y \in \mathcal{J}$ ha esattamente 1 controimmagine). Esiste allora $f^{-1} : \mathcal{J} \to \mathcal{I}$.
-* **Composizione**: $(g \circ f)(x) = g(f(x))$ — **si applica prima la funzione a destra ($f$)** e poi quella a sinistra ($g$)!
+### Blocco 4: Numeri Complessi ($\mathbb{C}$) — Niente Paura di $i$!
+
+Nei numeri reali non puoi fare $\sqrt{-1}$ perché nessun numero reale moltiplicato per se stesso fa $-1$ (sia $1\cdot 1$ che $(-1)\cdot(-1)$ fanno $+1$).
+I matematici hanno allora inventato un numero nuovo chiamato **$i$**, con **una sola regola**:
+$$i^2 = -1$$
+
+Un numero complesso si scrive sempre nella forma **$a + bi$** (es. $3 + 2i$), dove $3$ è la *parte reale* e $2$ è la *parte immaginaria*.
+* **Come si sommano/sottraggono**: esattamente come i polinomi (numeri con numeri, $i$ con $i$).
+  * $(3 + 2i) + (1 - 5i) = (3 + 1) + (2 - 5)i = 4 - 3i$.
+* **Come si moltiplicano**: moltiplica tutto con tutto e, appena vedi **$i^2$**, sostituiscilo con **$-1$**!
+  * *Esempio passo-passo*: $(2 + 3i) \cdot (4 - i)$
+    1. Moltiplica: $2\cdot 4 + 2\cdot(-i) + 3i\cdot 4 + 3i\cdot(-i) = 8 - 2i + 12i - 3i^2$
+    2. Metti insieme le $i$: $8 + 10i - 3i^2$
+    3. Trasforma $i^2$ in $-1$: $8 + 10i - 3 \cdot (-1) = 8 + 10i + 3 = \mathbf{11 + 10i}$.
+* **Coniugato ($\bar{z}$)**: è lo stesso numero, ma cambi il segno davanti alla $i$.
+  * Esempio: il coniugato di $2 - 5i$ è $2 + 5i$.
+  * *Trucco magico*: se moltiplichi un numero per il suo coniugato, la $i$ **sparisce sempre**!
+    $$(a + bi)(a - bi) = a^2 - b^2 i^2 = a^2 + b^2.$$
+* **Come si divide**: non puoi lasciare la $i$ sotto la linea di frazione! Per toglierla, moltiplica **sia sopra che sotto** per il coniugato di quello che sta sotto:
+  * *Esempio*: $\frac{5 + i}{2 - i} = \frac{(5 + i)(2 + i)}{(2 - i)(2 + i)} = \frac{10 + 5i + 2i + i^2}{4 - i^2} = \frac{10 + 7i - 1}{4 + 1} = \frac{9 + 7i}{5} = \frac{9}{5} + \frac{7}{5}i$.
+
+---
+
+### Blocco 5: Polinomi (Divisioni, Resto, Ruffini e Zeri)
+
+Un **polinomio** in una variabile $x$ è una somma di potenze di $x$ moltiplicate per dei numeri, tipo $p(x) = 2x^3 - 5x + 1$.
+* Il **grado** ($\deg(p)$) è l'esponente più grande della $x$ (nell'esempio è $3$). Il numero senza $x$ (qui $+1$) è il *termine noto*.
+
+#### 1. Divisione tra polinomi in colonna (come alle elementari!)
+Dividere $p(x)$ per $d(x)$ vuol dire trovare quoziente $q(x)$ e resto $r(x)$ tali che $p(x) = q(x)\cdot d(x) + r(x)$.
+* *Esempio passo-passo*: dividiamo $3x^2 + 5x - 1$ per $x + 2$:
+  1. Guarda solo i due termini più grandi: $\frac{3x^2}{x} = \mathbf{3x}$ (questo è il primo pezzo del quoziente!).
+  2. Moltiplica $3x$ per tutto il divisore $(x + 2)$: ottieni $3x^2 + 6x$.
+  3. **Sottrai** dal dividendo (cambiando i segni!): $(3x^2 + 5x - 1) - (3x^2 + 6x) = -x - 1$.
+  4. Ripeti col termine più grande rimasto: $\frac{-x}{x} = \mathbf{-1}$ (secondo pezzo del quoziente!).
+  5. Moltiplica $-1 \cdot (x + 2) = -x - 2$.
+  6. **Sottrai**: $(-x - 1) - (-x - 2) = -x - 1 + x + 2 = \mathbf{+1}$ (questo è il resto!).
+  * Risultato: quoziente $q(x) = 3x - 1$, resto $r(x) = 1$.
+
+#### 2. Due scorciatoie geniali: Teorema del Resto e Ruffini
+* **Teorema del Resto**: se dividi $p(x)$ per $(x - \alpha)$, non serve fare la divisione in colonna per sapere il resto: il resto è semplicemente **$p(\alpha)$** (cioè metti il numero $\alpha$ al posto della $x$!).
+  * *Occhio al segno!* Se dividi per $(x + 2)$, scrivilo come $(x - (-2))$, quindi devi mettere **$-2$** al posto della $x$!
+* **Teorema di Ruffini**: un numero $\alpha$ è uno **zero** (o *radice*) del polinomio (cioè $p(\alpha) = 0$) **se e solo se** $p(x)$ si divide esattamente per $(x - \alpha)$ con resto $0$.
+* **Molteplicità di uno zero**: è quante volte di fila puoi dividere per $(x - \alpha)$!
+  * Esempio: in $p(x) = (x - 1)^2 (x + 3)$, lo zero $1$ ha **molteplicità $2$** (compare al quadrato), mentre $-3$ ha **molteplicità $1$**.
+* **Quanti zeri ha un polinomio?**
+  * Per il **Teorema Fondamentale dell'Algebra**, se conti anche i numeri complessi $\mathbb{C}$ (e conti ciascuno con la sua molteplicità), un polinomio di grado $n$ ha **sempre esattamente $n$ zeri**!
+  * Inoltre, se il polinomio ha coefficienti reali e trovi uno zero complesso (es. $2 + i$), anche il suo **coniugato** ($2 - i$) è automaticamente uno zero!
+
+---
+
+### Blocco 6: Funzioni (La Macchinetta Input → Output)
+
+Pensa a una **funzione** $f : \mathcal{I} \to \mathcal{J}$ come a una macchinetta:
+* **Dominio ($\mathcal{I}$)**: gli ingredienti (input) che puoi mettere dentro.
+* **Codominio ($\mathcal{J}$)**: la scatola dove finiscono i risultati (output).
+* **Immagine ($\text{Im}(f)$)**: i risultati che la macchinetta riesce **davvero** a produrre.
+* **Controimmagine ($\text{Preim}_f(y)$)**: chiedersi *"quali input $x$ devo mettere dentro per ottenere come risultato $y$?"*.
+
+**Le 3 etichette fondamentali di una funzione:**
+1. **Iniettiva**: **input diversi danno SEMPRE output diversi** (nessuna collisione!).
+   * *Come riconoscerla subito*: se due input diversi danno lo stesso risultato (es. $f(1) = 1$ e $f(-1) = 1$, oppure se una variabile viene ignorata come in $f(x, y) = (x, x)$ dove $f(1, 0) = f(1, 9)$), allora **NON è iniettiva**.
+2. **Surgettiva**: tutti gli elementi del codominio $\mathcal{J}$ vengono raggiunti almeno una volta (nessuno resta fuori).
+   * Esempio che **non** è surgettivo: $f : \mathbb{R} \to \mathbb{R}$ definita da $f(x) = x^2$ (non otterrai mai $-4$ come risultato, perché un quadrato non è mai negativo!).
+3. **Bigettiva (o Invertibile)**: è **sia iniettiva che surgettiva**. Ogni output ha **un solo** input che lo genera: quindi puoi costruire la macchinetta al contrario, chiamata **funzione inversa ($f^{-1}$)**.
+
+**Composizione di funzioni ($g \circ f$)**:
+* Attenzione all'ordine! $(g \circ f)(x) = g(f(x))$ vuol dire:
+  1. Prendi $x$ e passalo **prima** dentro $f$ (quella più a destra, più vicina a $x$).
+  2. Prendi il risultato ottenuto e passalo dentro $g$ (quella a sinistra).
 
 ---
 
 ### Blocco 7: Relazioni di Equivalenza, Rette e Piani
-* **Relazione di equivalenza ($\sim$)**: deve soddisfare tutte e 3 le proprietà:
-  1. **Riflessiva**: $x \sim x$
-  2. **Simmetrica**: $x \sim y \implies y \sim x$
-  3. **Transitiva**: $x \sim y$ e $y \sim z \implies x \sim z$
-  * **Classe di equivalenza $[x]$**: l'insieme di **tutti** gli elementi equivalenti a $x$. Le classi formano una **partizione** (insieme quoziente).
-* **Rette nel piano**: $ax + by + c = 0$ (implicita) oppure $y = mx + q$ (esplicita, con $m = -a/b$ coeff. angolare).
-  * Due rette sono **parallele** $\iff (a, b)$ e $(a', b')$ sono proporzionali.
-* **Piani nello spazio**: $ax + by + cz + d = 0$ (1 equazione!).
-  * Due piani sono **paralleli** $\iff (a, b, c)$ e $(a', b', c')$ sono proporzionali.
-  * **Fascio di piani**: $\lambda(ax+by+cz+d) + \mu(a'x+b'y+c'z+d') = 0$. Per trovare il piano del fascio passante per un punto $P$, sostituisci le coordinate di $P$ e risolvi in $(\lambda, \mu)$.
-* **Rette nello spazio**:
-  * **Complanari**: sullo stesso piano (coincidenti, incidenti, parallele).
-  * **Sghembe**: NON stanno sullo stesso piano (né parallele, né incidenti).
-  * **Forma implicita**: sistema di **2 piani incidenti** $\begin{cases} a_1x+b_1y+c_1z+d_1=0 \\ a_2x+b_2y+c_2z+d_2=0 \end{cases}$ dove $(a_1,b_1,c_1)$ e $(a_2,b_2,c_2)$ **NON** sono proporzionali!
-* **Distanza tra due punti**: $AB = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$.
+
+#### 1. Relazioni di Equivalenza ($\sim$)
+Una regola di somiglianza tra due elementi (es. *"avere lo stesso nome"*, *"avere la stessa età"*) è una **relazione di equivalenza** se supera questi **3 controlli**:
+1. **Riflessiva**: ogni elemento è simile a se stesso? (*Marco ha lo stesso nome di Marco?* Sì).
+2. **Simmetrica**: se A è simile a B, allora B è simile ad A? (*Se Marco e Marco2 hanno lo stesso nome, vale anche al contrario?* Sì).
+3. **Transitiva**: se A è simile a B e B è simile a C, allora A è simile a C? (*Se A e B hanno lo stesso nome, e B e C hanno lo stesso nome, allora A e C hanno lo stesso nome?* Sì).
+
+Se supera tutti e 3 i controlli, la relazione divide l'insieme in tanti gruppi separati chiamati **classi di equivalenza** (es. il gruppo di *tutte* le persone che si chiamano "Marco").
+
+#### 2. Rette e Piani nel Piano ($\mathbb{R}^2$) e nello Spazio ($\mathbb{R}^3$)
+* **Retta nel piano (2D)**: è una singola equazione con $x$ e $y$: $ax + by + c = 0$ (oppure $y = mx + q$, dove $m$ è la pendenza).
+  * Due rette sono **parallele** se i numeri davanti a $x$ e $y$ sono proporzionali (es. $2x + 3y + 1 = 0$ e $4x + 6y - 5 = 0$: ho moltiplicato per 2 sia il 2 che il 3).
+* **Piano nello spazio (3D)**: è una **singola equazione** con $x, y, z$: $ax + by + cz + d = 0$.
+  * Due piani sono **paralleli** se i 3 numeri davanti a $x, y, z$ sono proporzionali.
+* **Retta nello spazio (3D)**: nello spazio, una retta nasce quando **due piani si tagliano**! Quindi in forma implicita è sempre un **sistema di 2 equazioni** (2 piani), a patto che i coefficienti $(a_1, b_1, c_1)$ e $(a_2, b_2, c_2)$ **NON** siano proporzionali (altrimenti sarebbero paralleli e non si taglierebbero!).
+* **Rette nello spazio (Complanari vs Sghembe)**:
+  * **Complanari**: giacciono sullo stesso foglio di carta (possono incrociarsi in un punto, essere parallele o coincidere).
+  * **Sghembe**: non stanno sullo stesso piano! Immagina un ponte autostradale e la strada che ci passa sotto: non sono paralleli e non si toccano mai.
+* **Fascio di piani**: è l'insieme di tutti i piani che si costruiscono mescolando due piani $\alpha$ e $\beta$ con due parametri $\lambda$ e $\mu$:
+  $$\lambda(\text{equazione di }\alpha) + \mu(\text{equazione di }\beta) = 0.$$
+  * *Come trovare il piano del fascio che passa per un punto $P(x_0, y_0, z_0)$*: metti i numeri di $P$ al posto di $x, y, z$, fai i conti e trovi una piccola equazione tra $\lambda$ e $\mu$ (es. $2\lambda + \mu = 0$), poi scegli due numeri comodi che la soddisfano (es. $\lambda = 1, \mu = -2$).
+* **Distanza tra due punti** $A(x_A, y_A, z_A)$ e $B(x_B, y_B, z_B)$: è semplicemente il Teorema di Pitagora in 3D:
+  $$\overline{AB} = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}.$$
 
 ---
 
